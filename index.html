@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playlab AI for the California Community Colleges System</title>
+  <meta name="description" content="The California Community Colleges Chancellor's Office is providing faculty, staff, and administrators system-wide access to Playlab AI — a no-code platform for building equity-centered AI tools." />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+
+  <!--
+    Logo files (same directory as index.html):
+      CCCCO-Logo.png               — California Community Colleges seal
+      Playlab_logo_full_color.svg  — Playlab full-color vector logo
+  -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #05203b;
+      --navy-mid:    #0a3660;
+      --gold:        #ffc72c;
+      --gold-deep:   #e6a800;
+      --gold-light:  #fff8e1;
+      --bg-light:    #f0f4f8;
+      --bg-card:     #ffffff;
+      --border:      #c8d4e0;
+      --text:        #000000;
+      --pl-green:    #00a550;
+      --pl-cyan:     #00b8d9;
+      --pl-blue:     #1d6fa4;
+      --pl-teal:     #15606f;
+      --radius-lg:   18px;
+      --radius-md:   12px;
+      --radius-sm:   8px;
+      --shadow:      0 4px 24px rgba(5,32,59,0.10);
+      --shadow-card: 0 2px 12px rgba(5,32,59,0.08);
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      background-color: #f0f4f8;
+      line-height: 1.65;
+    }
+
+    a { color: var(--navy); font-weight: 600; text-decoration: none; }
+    a:hover { color: var(--pl-blue); text-decoration: underline; }
+
+    /* ─── BANNER ─────────────────────────────────────────────────── */
+    .banner {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(5,32,59,0.12);
+    }
+    .banner-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .banner-logo-ccc img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    .banner-div {
+      width: 2px;
+      height: 44px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .banner-logo-pl {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+    }
+    .banner-logo-pl img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .banner-text {
+      flex: 1;
+      min-width: 180px;
+    }
+    .banner-text p {
+      font-size: 0.72rem;
+      color: #444;
+      line-height: 1.3;
+      font-weight: 400;
+    }
+    .banner-text strong {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .banner-cta {
+      flex-shrink: 0;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none !important;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover {
+      background: var(--navy-mid);
+      transform: translateY(-1px);
+      text-decoration: none !important;
+      color: #fff !important;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy) !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none !important;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-gold:hover {
+      background: var(--gold-deep);
+      transform: translateY(-1px);
+      text-decoration: none !important;
+      color: var(--navy) !important;
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--navy) !important;
+      border: 2px solid var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none !important;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--navy);
+      color: #fff !important;
+      text-decoration: none !important;
+    }
+    .btn-outline-white {
+      display: inline-block;
+      background: transparent;
+      color: #ffffff !important;
+      border: 2px solid #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none !important;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover {
+      background: #ffffff;
+      color: var(--navy) !important;
+      text-decoration: none !important;
+    }
+
+    /* ─── SECTION WRAPPERS ───────────────────────────────────────── */
+    section { padding: 64px 24px; }
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+    }
+    .section-eyebrow.light {
+      color: var(--gold);
+      background: rgba(255,199,44,0.12);
+      border-color: rgba(255,199,44,0.3);
+    }
+    h2.section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    h2.section-title.on-dark { color: #ffffff; }
+    .section-sub {
+      font-size: 1.05rem;
+      color: #333;
+      max-width: 620px;
+      margin-bottom: 40px;
+    }
+    .section-sub.on-dark { color: rgba(255,255,255,0.85); }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0e4d82 100%);
+      color: #fff;
+      padding: 72px 24px 60px;
+    }
+    .hero .inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content {}
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      border-radius: 20px;
+      padding: 5px 16px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,199,44,0.25);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-card .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-card .stat-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.3;
+    }
+
+    /* ─── VISION 2030 ────────────────────────────────────────────── */
+    .vision {
+      background: var(--navy);
+      padding: 64px 24px;
+    }
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .vision-quote {
+      border-left: 4px solid var(--gold);
+      padding-left: 24px;
+    }
+    .vision-quote blockquote {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .vision-quote cite {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 700;
+    }
+    .vision-body p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    .vision-body p strong { color: #ffffff; }
+
+    /* ─── WHAT IS PLAYLAB — 4-COL ICON GRID ─────────────────────── */
+    .features {
+      background: #ffffff;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .feature-card {
+      background: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .feature-icon svg { width: 28px; height: 28px; }
+    .feature-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    /* ─── BENTO GRID (shared) ────────────────────────────────────── */
+    .bento-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .bento-2col { grid-template-columns: 1fr 1fr; }
+    .bento-3col { grid-template-columns: 1fr 1fr 1fr; }
+    .bento-card {
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-card.dark {
+      background: var(--navy);
+      color: #fff;
+    }
+    .bento-card.dark h3,
+    .bento-card.dark .bento-title { color: #ffffff; }
+    .bento-card.dark p { color: rgba(255,255,255,0.85); }
+    .bento-card.gold-accent {
+      background: var(--gold-light);
+      border: 2px solid var(--gold);
+    }
+    .bento-card.gold-accent h3 { color: var(--navy); }
+    .bento-card.blue-accent {
+      background: #e8f4fb;
+      border: 2px solid var(--pl-blue);
+    }
+    .bento-card.blue-accent h3 { color: var(--navy); }
+    .bento-card.green-accent {
+      background: #e8f7ef;
+      border: 2px solid var(--pl-green);
+    }
+    .bento-card.green-accent h3 { color: var(--navy); }
+    .bento-card.teal-accent {
+      background: #e8f5f7;
+      border: 2px solid var(--pl-teal);
+    }
+    .bento-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .bento-card p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .bento-card .track-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .bento-card.gold-accent .track-badge {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .bento-card.blue-accent .track-badge {
+      background: var(--pl-blue);
+      color: #fff;
+    }
+    .bento-card.green-accent .track-badge {
+      background: var(--pl-green);
+      color: #fff;
+    }
+    .bento-card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .bento-card ul li {
+      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .bento-card.dark ul li { border-bottom-color: rgba(255,255,255,0.1); }
+    .bento-card ul li::before {
+      content: "✓";
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .bento-card.gold-accent ul li::before { color: var(--gold-deep); }
+    .bento-card.blue-accent ul li::before { color: var(--pl-blue); }
+    .bento-card.green-accent ul li::before { color: var(--pl-green); }
+    .bento-card.dark ul li::before { color: var(--gold); }
+
+    /* ─── CONTACT CHIP ───────────────────────────────────────────── */
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      color: #fff;
+      text-decoration: none !important;
+      font-weight: 600;
+      margin-top: 14px;
+      transition: background 0.2s;
+    }
+    .contact-chip:hover {
+      background: rgba(255,255,255,0.22);
+      color: #fff !important;
+    }
+    .contact-chip.on-light {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--navy) !important;
+    }
+    .contact-chip.on-light:hover {
+      background: var(--gold);
+      color: var(--navy) !important;
+    }
+
+    /* ─── INNOVATORS PROGRAM ─────────────────────────────────────── */
+    .innovators {
+      background: #f0f4f8;
+    }
+    .innovators-hero {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+    .innovators-hero h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .innovators-hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      max-width: 560px;
+    }
+    .innovators-hero-cta { flex-shrink: 0; text-align: right; }
+
+    /* ─── T3 SECTION ─────────────────────────────────────────────── */
+    .t3 {
+      background: var(--navy-mid);
+    }
+    .t3-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .t3-left h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .t3-left p { color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+    .t3-right {}
+    .t3-right ul {
+      list-style: none;
+    }
+    .t3-right ul li {
+      color: rgba(255,255,255,0.88);
+      font-size: 0.9rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .t3-right ul li::before {
+      content: "→";
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .t3-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--pl-green);
+      color: #fff;
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+
+    /* ─── AI SOLUTIONS STUDIO ────────────────────────────────────── */
+    .studio {
+      background: #ffffff;
+    }
+    .studio-inner {
+      background: linear-gradient(135deg, #0a3660 0%, var(--navy) 100%);
+      border-radius: var(--radius-lg);
+      padding: 52px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .studio-left {}
+    .studio-eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+    .studio-left h3 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .studio-left p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .studio-right {}
+    .studio-right h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .studio-highlight {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,199,44,0.3);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .studio-highlight h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .studio-highlight p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.82);
+    }
+    .studio-highlight a {
+      color: var(--gold) !important;
+      font-size: 0.82rem;
+    }
+    .studio-highlight a:hover { color: #ffe57a !important; }
+
+    /* ─── TRAINING ───────────────────────────────────────────────── */
+    .training {
+      background: #f0f4f8;
+    }
+    .training-group { margin-bottom: 44px; }
+    .training-group:last-child { margin-bottom: 0; }
+    .training-group-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .training-group-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .group-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .group-badge.onboarding { background: var(--navy); color: var(--gold); }
+    .group-badge.level101  { background: var(--pl-blue); color: #fff; }
+    .group-badge.level201  { background: var(--pl-teal); color: #fff; }
+
+    .session-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .session-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s, transform 0.2s;
+      text-decoration: none !important;
+      display: block;
+      color: var(--text) !important;
+    }
+    .session-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .session-card .session-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .session-card .session-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .session-card .session-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    .pill-public  { background: #e8f7ef; color: var(--pl-green); border: 1px solid var(--pl-green); }
+    .pill-ccc     { background: var(--gold-light); color: var(--navy); border: 1px solid var(--gold); }
+    .pill-async   { background: #e8f4fb; color: var(--pl-blue); border: 1px solid var(--pl-blue); }
+    .session-card h4 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .session-card p {
+      font-size: 0.84rem;
+      color: #333;
+      line-height: 1.5;
+    }
+    .session-card .session-cta {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy) !important;
+      text-decoration: underline !important;
+    }
+
+    /* ─── GET ACCESS ─────────────────────────────────────────────── */
+    .access {
+      background: #ffffff;
+    }
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .access-card {
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      border: 2px solid transparent;
+    }
+    .access-card.primary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .access-card.primary h3 { color: #fff; }
+    .access-card.primary p { color: rgba(255,255,255,0.85); }
+    .access-card.secondary {
+      background: var(--gold-light);
+      border-color: var(--gold);
+    }
+    .access-card.secondary h3 { color: var(--navy); }
+    .access-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .access-card p {
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .access-note {
+      font-size: 0.8rem;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    /* ─── SUPPORT ────────────────────────────────────────────────── */
+    .support {
+      background: #f0f4f8;
+    }
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .support-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .support-card h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .support-card p {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 48px 24px 32px;
+      color: rgba(255,255,255,0.8);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+    .footer-logos {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-logo-pill {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-logo-pill img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+    .footer-div {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.2);
+    }
+    .footer-text p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .footer-text a {
+      color: var(--gold) !important;
+    }
+    .footer-text a:hover {
+      color: #ffe57a !important;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero .inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-stats { grid-template-columns: repeat(4, 1fr); }
+      .vision-grid { grid-template-columns: 1fr; gap: 32px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-2col { grid-template-columns: 1fr; }
+      .bento-3col { grid-template-columns: 1fr; }
+      .innovators-hero { grid-template-columns: 1fr; }
+      .innovators-hero-cta { text-align: left; }
+      .t3-card { grid-template-columns: 1fr; gap: 24px; }
+      .studio-inner { grid-template-columns: 1fr; padding: 36px 28px; }
+      .access-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .banner-inner { gap: 12px; }
+      section { padding: 48px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BANNER
+  ════════════════════════════════════════════════════════════════ -->
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-logo-ccc">
+        <img
+          src="./CCCCO-Logo.png"
+          alt="California Community Colleges"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="banner-div"></div>
+      <div class="banner-logo-pl">
+        <img
+          src="./Playlab_logo_full_color.svg"
+          alt="Playlab"
+          onerror="this.onerror=null;this.src='./Playlab_logo_full_color.png';this.onerror=function(){this.style.display='none';};"
+        />
+      </div>
+      <div class="banner-text">
+        <strong>Chancellor's Office AI Initiative</strong>
+        <p>System-wide access for all 116 California Community Colleges</p>
+      </div>
+      <div class="banner-cta">
+        <a href="https://www.playlab.ai/embedded/cmn6c7yjc079pgl0wvs8zk535" class="btn-gold" target="_blank" rel="noopener">Get Connected</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">California Community Colleges Chancellor's Office</div>
+        <h1>AI Should Be<br/><span>Built by the People</span><br/>Doing the Work</h1>
+        <p class="hero-desc">
+          Playlab exists to democratize access to AI — putting the power to build, not just use, AI tools into the hands of educators, counselors, and administrators across all 116 California Community Colleges. This is what the Chancellor's Office and Vision 2030 look like in practice.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#training" class="btn-outline-white">View Training Sessions</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">116</div>
+          <div class="stat-label">Colleges with System Access</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2.5M+</div>
+          <div class="stat-label">Students Served System-Wide</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">No-Code</div>
+          <div class="stat-label">Platform — No Coding Required</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">For CCC Faculty, Staff &amp; Admins</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       VISION 2030
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="vision">
+    <div class="inner">
+      <span class="section-eyebrow light">Vision 2030</span>
+      <div class="vision-grid">
+        <div class="vision-quote">
+          <blockquote>
+            "The California Community Colleges system is committed to ensuring that all students, faculty, and staff have equitable access to the transformative potential of artificial intelligence."
+          </blockquote>
+          <cite>— California Community Colleges Chancellor's Office, Vision 2030</cite>
+        </div>
+        <div class="vision-body">
+          <p>
+            <strong>Vision 2030</strong> calls California's community colleges to lead on equity, innovation, and student success. That means closing gaps — not just in outcomes, but in who gets to shape the systems that produce those outcomes.
+          </p>
+          <p>
+            The collaboration between the Chancellor's Office and Playlab is a direct answer to that call. Playlab was founded on the belief that AI should be accessible to everyone — not just engineers and tech companies. Together, we're putting that belief into practice at the largest system of higher education in the nation.
+          </p>
+          <p>
+            When a counselor at a rural community college can build a student support tool in an afternoon — that's what democratized AI looks like. That's Vision 2030.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       WHAT IS PLAYLAB — 4-COL ICON GRID
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="features">
+    <div class="inner">
+      <span class="section-eyebrow">What is Playlab</span>
+      <h2 class="section-title">AI Access Isn't Enough. You Need the Power to Build.</h2>
+      <p class="section-sub">Playlab's mission is to democratize access to AI — not just as a tool to consume, but as a medium to create. The platform gives educators, counselors, and administrators the ability to design, build, and deploy AI solutions for the specific challenges they face every day. The technology is the means. The mission is equity.</p>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#e8f5e9;">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#00a550" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>No-Code AI Construction</h3>
+          <p>Build AI tools through prompt engineering and no-code tool construction — no programming required. If you can articulate a problem, you can build the solution.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#e3f2fd;">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#1d6fa4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="9" cy="7" r="4" stroke="#1d6fa4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#1d6fa4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Your College's Own Space</h3>
+          <p>Every CCC campus has a private, secure workspace. Build and share tools within your community — and keep your institution's data exactly where it belongs.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#fff8e1;">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#e6a800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Equity as a Design Principle</h3>
+          <p>Playlab was built for the margins first — for multilingual learners, first-generation students, and the programs that serve them. Equity isn't a feature; it's the foundation.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#f3e5f5;">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="#9c27b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Build Once, Impact Thousands</h3>
+          <p>Share what you build across your college or the entire CCC system. One well-designed tool, deployed at scale, can transform the experience of thousands of students.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CHANCELLOR'S INNOVATORS PROGRAM
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="innovators" id="innovators">
+    <div class="inner">
+      <span class="section-eyebrow">Featured Program</span>
+      <h2 class="section-title">Chancellor's Innovators Program</h2>
+      <p class="section-sub">A structured, cohort-based program for CCC faculty and staff ready to go deep — building real AI tools while developing transferable skills for their college. Participants receive a modest honorarium in recognition of their work.</p>
+
+      <div class="innovators-hero">
+        <div>
+          <h3>Two Tracks. One Mission.</h3>
+          <p>The Chancellor's Innovators Program puts CCC faculty and staff at the forefront of leading the future of teaching, learning, and innovation in higher education — in the AI era, on their own terms, for their own communities.</p>
+          <p style="color:rgba(255,255,255,0.8);font-size:0.88rem;margin-top:10px;">Two focused tracks — one for faculty building discipline-embedded AI literacy, one for administrators and staff driving operational transformation. Both culminate in a working AI tool deployed at your college. Participants receive a modest honorarium for their contribution.</p>
+        </div>
+        <div class="innovators-hero-cta">
+          <a href="https://forms.gle/8EWJtHRZad7zGmdn9" class="btn-gold" target="_blank" rel="noopener">Express Interest</a>
+        </div>
+      </div>
+
+      <div class="bento-grid bento-2col">
+        <div class="bento-card gold-accent">
+          <span class="track-badge">Track A</span>
+          <h3>Faculty — AI Literacy in Discipline</h3>
+          <p>For instructors across all disciplines ready to become the pioneers defining what AI fluency looks like in their field. You are not reacting to AI — you are shaping how your students, your department, and your institution understand it.</p>
+          <ul>
+            <li>Develop discipline-specific AI literacy frameworks grounded in critical inquiry</li>
+            <li>Construct student-facing tools aligned to critical inquiry and learning outcomes</li>
+            <li>Explore responsible AI use, academic integrity, and equity at the disciplinary level</li>
+            <li>Collaborate with faculty peers leading the same work across the CCC system</li>
+            <li>Culminating project: deployed AI tool in your course</li>
+          </ul>
+        </div>
+
+        <div class="bento-card blue-accent">
+          <span class="track-badge">Track B</span>
+          <h3>Admin &amp; Staff — AI for Operations &amp; Scale</h3>
+          <p>For administrators and classified professionals who see the operational challenges clearly — and are ready to lead the institution into a new era of efficiency, communication, and student support at scale.</p>
+          <ul>
+            <li>Map high-effort operational workflows that AI can support or automate</li>
+            <li>Explore Agentic AI to automate institutional workflows and student support at scale</li>
+            <li>Build tools for internal communications, reporting, and student services</li>
+            <li>Implement AI responsibly within institutional, legal, and equity constraints</li>
+            <li>Connect with a cross-institutional network of operational innovators</li>
+            <li>Culminating project: deployed AI tool in your department</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       T3: TRAIN THE TRAINER
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="t3" id="t3">
+    <div class="inner">
+      <span class="section-eyebrow light">Leadership Pathway</span>
+      <h2 class="section-title on-dark" style="margin-bottom: 28px;">T3: Train the Trainer</h2>
+      <div class="t3-card">
+        <div class="t3-left">
+          <span class="t3-badge">For Campus Leaders &amp; Champions</span>
+          <h3>Grow Local AI Capacity at Your College</h3>
+          <p>
+            T3 is for experienced Playlab users who are ready to take the next step — becoming AI champions and trainers within their own college communities. T3 participants leave with the facilitation skills, resources, and network to lead professional development at their campus. Participants receive a modest honorarium for their work.
+          </p>
+          <p style="margin-top:12px;">
+            T3 is a selective pathway. If you've completed foundational Playlab training and are interested in expanding AI capacity at your college, reach out to learn more.
+          </p>
+          <p style="margin-top:14px;color:rgba(255,255,255,0.75);font-size:0.88rem;">
+            Interested? Email Dr. C (Christyna Serrano, Head of Community Learning &amp; Growth at Playlab, Hartnell College Alumna, and Berkeley Changemaker Professor) directly: <a href="mailto:christyna@playlab.ai" style="color:var(--gold);">christyna@playlab.ai</a>
+          </p>
+        </div>
+        <div class="t3-right">
+          <h4 style="color:var(--gold);font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">What T3 Participants Gain</h4>
+          <ul>
+            <li>Deep facilitation and coaching skills for adult AI learners</li>
+            <li>Ready-to-use workshop curriculum and training materials</li>
+            <li>A peer network of T3 trainers across the CCC system</li>
+            <li>Ongoing support from the Playlab and Chancellor's Office teams</li>
+            <li>Recognition as an official CCC AI Champion</li>
+            <li>Tools to run onboarding, 101, and 201 sessions at your college</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       AI SOLUTIONS STUDIO — CONTRIBUTION OPPORTUNITY
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="studio" id="studio">
+    <div class="inner">
+      <div class="studio-inner">
+        <div class="studio-left">
+          <span class="studio-eyebrow">Contribution Opportunity</span>
+          <h3>AI Solutions Studio:<br/>Playlab Database Pilot</h3>
+          <p>
+            The AI Solutions Studio — currently active as the Playlab Database Pilot — is a crowdsourced solutioning initiative led by <a href="https://www.mtsac.edu/music/staff/tiffanykuo.html" target="_blank" rel="noopener" style="color:var(--gold);">Dr. Tiffany Kuo</a> at Mt. SAC.
+          </p>
+          <p>
+            The mission: build a shared, open-access library of AI tools and prompts purpose-built for the California Community Colleges context — searchable, remixable, and credited to the people who created them. Every contribution becomes a resource available to all 116 colleges.
+          </p>
+          <p>
+            This is distributed leadership in practice. <strong style="color:#fff;">Contributors receive full authorship attribution, demonstrating their leadership across the CCC system.</strong>
+          </p>
+        </div>
+        <div class="studio-right">
+          <h4>Who Should Contribute</h4>
+          <div class="studio-highlight">
+            <h5>Faculty, Staff &amp; Administrators</h5>
+            <p>
+              If you've built a Playlab tool that's working — for a course, a department, a student-facing service — contribute it to the Studio. Your solution may be exactly what another college has been searching for.
+            </p>
+          </div>
+          <div class="studio-highlight">
+            <h5>Join the Effort</h5>
+            <p>
+              Your expertise, your authorship, your impact — at scale. Projects are ongoing and welcome new contributors throughout the year.
+            </p>
+            <a href="https://docs.google.com/forms/d/1T09VoP8ivW-nLVfFo2StZmPvV7fn0q3VR-cq4_2VKDE/viewform" target="_blank" rel="noopener">Contribute to the Studio →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TRAINING SESSIONS
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="training" id="training">
+    <div class="inner">
+      <span class="section-eyebrow">Live &amp; Async Training</span>
+      <h2 class="section-title">Join a Training Session</h2>
+      <p class="section-sub">All sessions are offered at no cost. <strong>New to Playlab?</strong> Completing an onboarding session (live or async) is required before you can access your college's workspace. <strong>Already have a Playlab account?</strong> You can connect directly to your college workspace via <a href="https://www.playlab.ai/embedded/cmn6c7yjc079pgl0wvs8zk535" target="_blank" rel="noopener">Playlab CCC Connect</a> — just log in with your existing account (don't create a new one, or you'll receive an error).</p>
+
+      <!-- ── PUBLIC LEARNING ── -->
+      <div class="training-group">
+        <div class="training-group-header">
+          <h3>Public Learning Sessions</h3>
+          <span class="group-badge onboarding">Open to All · Required for Access</span>
+        </div>
+        <p style="font-size:0.88rem;color:#444;margin-bottom:16px;max-width:700px;">
+          Public Learning Sessions are hosted by Playlab and open to anyone around the world — educators, researchers, policymakers, and curious builders. CCC community members: completing any of these sessions fulfills your required onboarding for workspace access.
+        </p>
+        <div class="session-grid">
+
+          <a href="https://luma.com/rfh3qbv3" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Wednesday, April 1 · 2:00–3:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-public">Open to All</span>
+              </div>
+            </div>
+            <h4>Playlab Onboarding &amp; Introduction</h4>
+            <p>Get your account set up, explore the platform, and build your first AI tool. Fulfills the onboarding requirement for CCC workspace access.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/mcomhwbm" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Wednesday, April 8 · 5:00–6:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-public">Open to All</span>
+              </div>
+            </div>
+            <h4>Playlab Onboarding &amp; Introduction</h4>
+            <p>Get your account set up, explore the platform, and build your first AI tool. Fulfills the onboarding requirement for CCC workspace access.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/vc0qjhbl" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Thursday, April 16 · 8:00–9:00 AM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-public">Open to All</span>
+              </div>
+            </div>
+            <h4>Playlab Onboarding &amp; Introduction</h4>
+            <p>Get your account set up, explore the platform, and build your first AI tool. Fulfills the onboarding requirement for CCC workspace access.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/h2x8phws" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Tuesday, April 28 · 2:00–3:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-public">Open to All</span>
+              </div>
+            </div>
+            <h4>Playlab Onboarding &amp; Introduction</h4>
+            <p>Get your account set up, explore the platform, and build your first AI tool. Fulfills the onboarding requirement for CCC workspace access.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ── CCCCO SYSTEM-WIDE ── -->
+      <div class="training-group">
+        <div class="training-group-header">
+          <h3>CCCCO System-Wide Sessions</h3>
+          <span class="group-badge level101">CCC Only · 10:00–11:00 AM PT</span>
+        </div>
+        <p style="font-size:0.88rem;color:#444;margin-bottom:16px;max-width:700px;">
+          These sessions are exclusively for California Community Colleges faculty, staff, and administrators. The content and context are tailored specifically to the CCC system — your workspaces, your use cases, your colleagues.
+        </p>
+        <div class="session-grid">
+
+          <a href="https://luma.com/9lfjqnal" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Wednesday, April 15 · 10:00–11:00 AM PT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC System</span>
+              </div>
+            </div>
+            <h4>CCC System-Wide Onboarding</h4>
+            <p>A dedicated onboarding session for California Community Colleges faculty, staff, and administrators. Tailored to the CCC system context and your college workspace.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/p9z7xyft" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Wednesday, April 22 · 10:00–11:00 AM PT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC System</span>
+              </div>
+            </div>
+            <h4>CCC System-Wide Onboarding</h4>
+            <p>A dedicated onboarding session for California Community Colleges faculty, staff, and administrators. Tailored to the CCC system context and your college workspace.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/205f39hs" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Wednesday, April 29 · 10:00–11:00 AM PT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC System</span>
+              </div>
+            </div>
+            <h4>CCC System-Wide Onboarding</h4>
+            <p>A dedicated onboarding session for California Community Colleges faculty, staff, and administrators. Tailored to the CCC system context and your college workspace.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ── 101 ── -->
+      <div class="training-group">
+        <div class="training-group-header">
+          <h3>Playlab 101: Prompt Engineering &amp; Builds</h3>
+          <span class="group-badge level101">CCC Only · 2-Part Series</span>
+        </div>
+        <p style="font-size:0.88rem;color:#444;margin-bottom:16px;max-width:700px;">
+          A two-session deep dive for CCC community members. Session 1 covers prompt engineering foundations and your first build. Session 2 extends into more complex tool construction. Attend both to get the full experience.
+        </p>
+        <div class="session-grid">
+
+          <a href="https://luma.com/a5kkz0l4" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Monday, April 6 · 4:00–6:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC Only</span>
+              </div>
+            </div>
+            <h4>Playlab 101, Session 1: Prompt Engineering Foundations</h4>
+            <p>Hands-on prompt engineering and your first tool build in Playlab. This session lays the foundation for Session 2.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/qlq3yqha" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Monday, April 13 · 4:00–6:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC Only</span>
+              </div>
+            </div>
+            <h4>Playlab 101, Session 2: Tool Construction &amp; Deployment</h4>
+            <p>Build on Session 1 with more complex tool construction. Walk away with a working AI app you can deploy immediately in your course or department.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ── 201 ── -->
+      <div class="training-group">
+        <div class="training-group-header">
+          <h3>Playlab 201: Refinement &amp; Analytics</h3>
+          <span class="group-badge level201">CCC Only · 2-Part Series</span>
+        </div>
+        <p style="font-size:0.88rem;color:#444;margin-bottom:16px;max-width:700px;">
+          A two-session advanced series for CCC community members who have completed 101. Session 1 focuses on refinement techniques and iterative prompting. Session 2 adds analytics and institutional-scale design patterns. Attend both.
+        </p>
+        <div class="session-grid">
+
+          <a href="https://luma.com/31mzplyy" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Monday, April 20 · 4:00–6:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC Only</span>
+              </div>
+            </div>
+            <h4>Playlab 201, Session 1: Refinement &amp; Iteration</h4>
+            <p>Deepen your builds through iterative prompt refinement and advanced construction patterns. Foundation for Session 2.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+          <a href="https://luma.com/3cbrn45n" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Monday, April 27 · 4:00–6:00 PM PDT</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC Only</span>
+              </div>
+            </div>
+            <h4>Playlab 201, Session 2: Analytics &amp; Scale</h4>
+            <p>Integrate analytics and design for institutional-scale tools. Complete the 201 series ready to deploy meaningful AI at your college.</p>
+            <span class="session-cta">Register on Luma →</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ── ASYNC ── -->
+      <div class="training-group">
+        <div class="training-group-header">
+          <h3>Async Option</h3>
+          <span class="group-badge onboarding">Self-Paced · Available Now</span>
+        </div>
+        <div class="session-grid">
+          <a href="https://ccconlineed.instructure.com/enroll/PGXNXX" class="session-card" target="_blank" rel="noopener">
+            <div class="session-top">
+              <span class="session-date">Self-Paced · Available Now</span>
+              <div class="session-pills">
+                <span class="pill pill-ccc">CCC Only</span>
+                <span class="pill pill-async">Async</span>
+              </div>
+            </div>
+            <h4>@One Canvas Onboarding Course</h4>
+            <p>Complete onboarding at your own pace through the @One Canvas course. Fully satisfies the required onboarding for CCC workspace access.</p>
+            <span class="session-cta">Open Canvas Course →</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       GET ACCESS
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="access" id="access">
+    <div class="inner">
+      <span class="section-eyebrow">Get Started</span>
+      <h2 class="section-title">Two Ways to Get Started</h2>
+      <p class="section-sub">Access to Playlab for CCC requires connecting to your college's workspace and completing an onboarding session.</p>
+      <div class="access-grid">
+
+        <div class="access-card primary">
+          <h3>Playlab CCC Connect</h3>
+          <p>
+            Every CCC college already has a private Playlab workspace. CCC Connect is how you join yours — connect to your college's workspace and start building AI tools with your colleagues.
+          </p>
+          <p>
+            <strong style="color:#fff;">Already have a Playlab account?</strong> Just log in with your existing credentials. Don't create a new account — doing so will result in an error. If you're new to Playlab, complete an onboarding session first (see below), then connect.
+          </p>
+          <a href="https://www.playlab.ai/embedded/cmn6c7yjc079pgl0wvs8zk535" class="btn-gold" target="_blank" rel="noopener">Open CCC Connect</a>
+          <p class="access-note" style="color:rgba(255,255,255,0.65);font-size:0.78rem;margin-top:14px;">Available to all CCC faculty, staff, and administrators. Use your college email address.</p>
+        </div>
+
+        <div class="access-card secondary">
+          <h3>@One Canvas Onboarding Course</h3>
+          <p>
+            New to Playlab? The @One Canvas onboarding course walks you through everything you need to get up and running — at your own pace, on your own schedule.
+          </p>
+          <p>
+            Completing an onboarding session (live or async) is <strong>required</strong> for new users before accessing your college workspace. The Canvas course fully satisfies this requirement.
+          </p>
+          <a href="https://ccconlineed.instructure.com/enroll/PGXNXX" class="btn-primary" target="_blank" rel="noopener">Start Canvas Course</a>
+          <p class="access-note" style="color:#555;font-size:0.78rem;margin-top:14px;">Available to CCC employees through the @One professional development catalog.</p>
+        </div>
+
+        <div style="grid-column:1/-1;background:var(--bg-light);border-radius:var(--radius-md);border:2px solid var(--border);padding:24px 28px;margin-top:4px;">
+          <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:8px;">Planning Student AI Literacy Work?</h3>
+          <p style="font-size:0.9rem;color:#333;line-height:1.6;margin-bottom:0;">If you're planning to have your students build in Playlab — for coursework, projects, or AI literacy initiatives — please reach out to Dr. C at <a href="mailto:christyna@playlab.ai">christyna@playlab.ai</a> first. We'll set up student-specific configured workspaces for your course to ensure data privacy and an appropriate learning environment.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       YOUR WORK LASTS
+  ════════════════════════════════════════════════════════════════ -->
+  <section style="background:var(--navy);padding:64px 24px;">
+    <div class="inner" style="max-width:860px;text-align:center;">
+      <span class="section-eyebrow light">Why This Matters</span>
+      <h2 style="font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;color:#ffffff;line-height:1.25;margin-bottom:20px;">What You Build Here Is Yours — and It Lasts</h2>
+      <p style="font-size:1.05rem;color:rgba(255,255,255,0.88);line-height:1.7;margin-bottom:24px;">
+        Partnerships evolve, contracts renew, priorities shift. But Playlab was built on a promise: <strong style="color:#fff;">access</strong>. Everything you create on Playlab will always be available to you for as long as the platform exists — regardless of the status of any institutional partnership.
+      </p>
+      <p style="font-size:1.05rem;color:rgba(255,255,255,0.88);line-height:1.7;margin-bottom:24px;">
+        That means the AI tool you build this spring, the workflow you automate this semester, the student resource you design this year — those are yours. They belong to you and your institution. They will serve your students long after any single initiative concludes.
+      </p>
+      <p style="font-size:1.05rem;color:rgba(255,255,255,0.88);line-height:1.7;margin-bottom:0;">
+        But this is about more than tools. You are building <strong style="color:var(--gold);">AI capacity</strong> — the skills, the frameworks, the institutional knowledge — that will shape how your college navigates the era ahead. You are not a passive receiver of technology. You are a changemaker defining the future of teaching, learning, and student support in higher education. That is the real investment, and it belongs to you entirely.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SUPPORT
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="support" id="support">
+    <div class="inner">
+      <span class="section-eyebrow">Resources</span>
+      <h2 class="section-title">Learn, Explore &amp; Connect</h2>
+      <p class="section-sub">Everything you need to grow as a builder — from your first session to your most ambitious tool.</p>
+      <div class="support-grid">
+
+        <div class="support-card">
+          <h4>Playlab Learn</h4>
+          <p>Guides, tutorials, and walkthroughs for building in Playlab — from getting your account set up to designing multi-step AI tools for your classroom or department.</p>
+          <a href="https://learn.playlab.ai" target="_blank" rel="noopener" class="btn-outline" style="font-size:0.8rem;padding:7px 14px;">Visit Learn</a>
+        </div>
+
+        <div class="support-card">
+          <h4>Explore</h4>
+          <p>Browse tools and projects built by Playlab users around the world. Find something useful, remix it for your context, and see what's possible when educators build.</p>
+          <a href="https://www.playlab.ai/explore" target="_blank" rel="noopener" class="btn-outline" style="font-size:0.8rem;padding:7px 14px;">Explore Playlab</a>
+        </div>
+
+        <div class="support-card">
+          <h4>Questions? Email Dr. C</h4>
+          <p>Need help beyond what's in these resources — or want to learn more about the Innovators Program, T3, or the AI Solutions Studio? Reach out directly.</p>
+          <p style="margin-top:8px;font-size:0.82rem;color:#555;margin-bottom:0;"><a href="mailto:christyna@playlab.ai">christyna@playlab.ai</a></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logos">
+        <div class="footer-logo-pill">
+          <img
+            src="./CCCCO-Logo.png"
+            alt="California Community Colleges"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="footer-div"></div>
+        <div class="footer-logo-pill">
+          <img
+            src="./Playlab_logo_full_color.svg"
+            alt="Playlab"
+            onerror="this.onerror=null;this.src='./Playlab_logo_full_color.png';this.onerror=function(){this.style.display='none';};"
+          />
+        </div>
+      </div>
+      <div class="footer-text">
+        <p>
+          A partnership between the <strong style="color:#fff;">California Community Colleges Chancellor's Office</strong> and <strong style="color:#fff;">Playlab</strong>.
+        </p>
+        <p style="margin-top:6px;">
+          Providing system-wide AI access for all 116 California Community Colleges — free for faculty, staff, and administrators.
+        </p>
+        <p style="margin-top:12px;">
+          <a href="https://www.cccco.edu" target="_blank" rel="noopener">cccco.edu</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.playlab.ai" target="_blank" rel="noopener">playlab.ai</a>
+        </p>
+        <p style="margin-top:10px;">
+          Questions? Reach Dr. C at <a href="mailto:christyna@playlab.ai">christyna@playlab.ai</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
